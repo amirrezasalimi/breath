@@ -1,15 +1,119 @@
 @import "tailwindcss";
 
+/* Brand: Lighter, purple-forward palette */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* Core surface and content (paper lilac + soft ink) */
+  --color-bg: 270 40% 99%;
+  --color-fg: 262 24% 14%;
+
+  /* Primary (Inhale): soft lavender/mauve */
+  --color-primary: 265 80% 64%;
+  --color-primary-600: 265 72% 56%;
+
+  /* Rest: gentle periwinkle */
+  --color-secondary: 245 70% 70%;
+  --color-secondary-600: 245 64% 62%;
+
+  /* Exhale: pinkish orchid accent */
+  --color-accent: 300 70% 66%;
+  --color-accent-600: 300 64% 58%;
+
+  /* Hold: muted mauve for neutrality */
+  --color-mauve: 275 55% 60%;
+  --color-mauve-600: 275 52% 52%;
+
+  /* Translucent elevations tuned for airy feel */
+  --color-elev: 265 40% 92% / 0.65;
+  --color-elev-2: 265 32% 88% / 0.55;
+
+  /* Rings */
+  --ring-inhale: hsl(var(--color-primary));
+  --ring-hold: hsl(var(--color-mauve));
+  --ring-exhale: hsl(var(--color-accent));
+  --ring-rest: hsl(var(--color-secondary));
+  --ring-track: hsl(265 24% 70% / 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  @theme {
+    /* Dark surfaces: deep plum with comfortable contrast */
+    --color-bg: 265 22% 10%;
+    --color-fg: 280 20% 96%;
+
+    /* Accents lifted for clarity on dark */
+    --color-primary: 265 85% 72%;
+    --color-primary-600: 265 78% 64%;
+    --color-secondary: 245 72% 78%;
+    --color-secondary-600: 245 66% 70%;
+    --color-accent: 300 74% 72%;
+    --color-accent-600: 300 68% 64%;
+    --color-mauve: 275 60% 72%;
+    --color-mauve-600: 275 56% 64%;
+
+    --color-elev: 265 18% 16% / 0.7;
+    --color-elev-2: 265 18% 20% / 0.6;
+
+    --ring-track: hsl(270 14% 36% / 0.42);
+  }
 }
 
 html,
 body {
-  @apply bg-white dark:bg-gray-950;
+  background-color: hsl(var(--color-bg) / 1);
+  color: hsl(var(--color-fg) / 1);
 
   @media (prefers-color-scheme: dark) {
     color-scheme: dark;
   }
+
+  font-family: var(--font-sans);
+}
+
+/* Utility buttons themed */
+.btn {
+  @apply inline-flex justify-center items-center px-4 py-3 rounded-xl font-medium transition;
+  background: linear-gradient(
+    180deg,
+    hsl(var(--color-primary)) 0%,
+    hsl(var(--color-primary-600)) 100%
+  );
+  color: white;
+  box-shadow: 0 8px 24px hsl(265 72% 40% / 0.25);
+  border: 1px solid hsl(265 80% 70% / 0.3);
+}
+.btn:hover {
+  filter: brightness(1.05);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: 0 4px 16px hsl(265 72% 40% / 0.28);
+}
+
+/* Elevated cards */
+.card {
+  background: hsl(var(--color-elev));
+  @apply rounded-2xl;
+  box-shadow: 0 10px 32px hsl(270 40% 20% / 0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid hsl(270 30% 60% / 0.18);
+}
+.card-2 {
+  background: hsl(var(--color-elev-2));
+  @apply rounded-xl;
+  box-shadow: 0 6px 20px hsl(270 40% 20% / 0.08);
+  backdrop-filter: blur(6px);
+  border: 1px solid hsl(270 30% 60% / 0.14);
+}
+
+/* Session-specific ring color CSS vars (consumed in Canvas via JS) */
+:root {
+  --ring-inhale: var(--ring-inhale);
+  --ring-hold: var(--ring-hold);
+  --ring-exhale: var(--ring-exhale);
+  --ring-rest: var(--ring-rest);
+  --ring-track: var(--ring-track);
 }
